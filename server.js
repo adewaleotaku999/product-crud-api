@@ -6,7 +6,12 @@ app.use(express.json());
 
 
 //In-memory storage
-let products = [];
+let products = [
+    { id: 1, name: "Samsung Galaxy S21", price: 799 },
+    { id: 2, name: "Apple iPhone 13", price: 999 },
+    { id: 3, name: "Google Pixel 6", price: 599 }
+];
+let nextId = 4;         // Next ID for new products
 
 const PORT = 3000;
 
@@ -20,7 +25,7 @@ app.get('/', (req, res) => {
 // create a product
 app.post('/products', (req, res) => {
     const newProduct = {
-        id: products.length + 1,
+        id: nextId++,
         name: req.body.name,
         price: req.body.price
     };
